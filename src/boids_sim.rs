@@ -55,6 +55,7 @@ impl BoidSim {
     }
 }
 pub fn process_sim(sim: &mut BoidSim) {
+    let border: f32 = sim.boid_radius;
 
     for boid in &mut sim.boids {
 
@@ -63,17 +64,17 @@ pub fn process_sim(sim: &mut BoidSim) {
         boid.pos.x += boid.vel.x;
         boid.pos.y += boid.vel.y;
 
-        if boid.pos.x > screen_width() {
-            boid.pos.x = 0.0;
+        if boid.pos.x > screen_width() + border {
+            boid.pos.x = -border;
         }
-        if boid.pos.x < 0.0 {
-            boid.pos.x = screen_width();
+        if boid.pos.x + border < 0.0 {
+            boid.pos.x = screen_width() + border;
         }
-        if boid.pos.y > screen_height() {
-            boid.pos.y = 0.0;
+        if boid.pos.y > screen_height() + border {
+            boid.pos.y = -border;
         }
-        if boid.pos.y < 0.0 {
-            boid.pos.y = screen_height();
+        if boid.pos.y + border < 0.0 {
+            boid.pos.y = screen_height() + border;
         }
 
     }
