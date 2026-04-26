@@ -17,6 +17,7 @@ pub struct SimParams {
     pub centering_factor: f32,
     pub min_speed: f32,
     pub max_speed: f32,
+    pub turning_factor: f32,
 }
 
 pub struct BoidSim {
@@ -47,7 +48,7 @@ impl BoidSim {
         for _ in 0..boid_count {
             boids.push(Boid {
                 pos: random_cord(),
-                vel: Vec2::new(1.0, 0.0),
+                vel: Vec2::new(rand::gen_range(-1.0, 1.0), rand::gen_range(-1.0, 1.0)),
             });
         }
 
