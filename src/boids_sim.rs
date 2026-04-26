@@ -1,31 +1,55 @@
 use crate::boids;
 use macroquad::color::{Color, BLACK, WHITE};
 use macroquad::math::Vec2;
+use macroquad::rand;
+use macroquad::rand::rand;
 use macroquad::window::{screen_height, screen_width};
 use crate::boids::Boid;
 
+struct SimParams {
+    num_boids: usize,
+}
+
 pub struct BoidSim {
-    pub boids: Vec<boids::Boid>,
+    pub params: SimParams,
+    pub boids: Vec<Boid>,
     pub boid_radius: f32,
     pub boid_color: Color,
     pub background_color: Color,
-    pub boid_speed: f32,
+
+}
+
+// random screen coordinate
+fn random_cord() -> Vec2 {
+
+    Vec2::new(
+        rand::gen_range(0.0, screen_width()),
+        rand::gen_range(0.0, screen_height()),
+    )
 
 }
 
 impl BoidSim {
     pub(crate) fn new() -> Self {
 
+        const DEFAULT_BOID_COUNT: usize = 32;
+
+        let mut boids = Vec::with_capacity(DEFAULT_BOID_COUNT);
+
+        for _ in 0..DEFAULT_BOID_COUNT {
+            boids.push(Boid {
+                pos: random_cord(),
+                vel: Vec2::new(1.0, 0.0),
+            });
+        }
+
         BoidSim {
-            boids: [Boid {
-                pos: Vec2::new(screen_width() / 2.0, screen_height() / 2.0),
-                dir: Vec2::new(1.0, 0.0),
-            }].to_vec(),
+            boids,
 
             boid_radius: 10.0,
             boid_color: WHITE,
             background_color: BLACK,
-            boid_speed: 2.0,
+            params: SimParams { num_boids: DEFAULT_BOID_COUNT },
         }
 
     }
@@ -34,10 +58,10 @@ pub fn process_sim(sim: &mut BoidSim) {
 
     for boid in &mut sim.boids {
 
-        boid.dir = boid.dir.normalize();
+        boid.vel = boid.vel.normalize();
 
-        boid.pos.x += boid.dir.x * sim.boid_speed;
-        boid.pos.y += boid.dir.y * sim.boid_speed;
+        boid.pos.x += boid.vel.x;
+        boid.pos.y += boid.vel.y;
 
         if boid.pos.x > screen_width() {
             boid.pos.x = 0.0;
@@ -51,8 +75,6 @@ pub fn process_sim(sim: &mut BoidSim) {
         if boid.pos.y < 0.0 {
             boid.pos.y = screen_height();
         }
-
-        boid.dir = boid.dir.rotate(Vec2::from_angle(2.0 * std::f32::consts::PI / 100.0))
 
     }
 

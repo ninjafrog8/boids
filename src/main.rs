@@ -17,7 +17,7 @@ async fn main() {
         
         for boid in &sim.boids {
             
-            let rot = boid.dir.to_angle().to_degrees();
+            let rot = boid.vel.to_angle().to_degrees();
 
             draw_poly(
                 boid.pos.x,
