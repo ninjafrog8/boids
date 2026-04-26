@@ -64,6 +64,13 @@ pub fn process_sim(sim: &mut BoidSim, params: SimParams) {
 
         }
 
+        if boid.vel.length() > params.max_speed {
+            boid.vel = boid.vel.normalize() * params.max_speed;
+        }
+        else if boid.vel.length() < params.min_speed {
+            boid.vel = boid.vel.normalize() * params.min_speed;
+        }
+
     }
 
     separation(sim, params);

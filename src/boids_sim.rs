@@ -15,6 +15,8 @@ pub struct SimParams {
     pub visible_range: f32,
     pub matching_factor: f32,
     pub centering_factor: f32,
+    pub min_speed: f32,
+    pub max_speed: f32,
 }
 
 pub struct BoidSim {
