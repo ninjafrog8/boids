@@ -6,12 +6,13 @@ use macroquad::rand::rand;
 use macroquad::window::{screen_height, screen_width};
 use crate::boids::Boid;
 
-struct SimParams {
-    num_boids: usize,
+
+#[derive(Debug, Copy, Clone)]
+pub struct SimParams {
+    pub(crate) num_boids: usize,
 }
 
 pub struct BoidSim {
-    pub params: SimParams,
     pub boids: Vec<Boid>,
     pub boid_radius: f32,
     pub boid_color: Color,
@@ -30,13 +31,13 @@ fn random_cord() -> Vec2 {
 }
 
 impl BoidSim {
-    pub(crate) fn new() -> Self {
+    pub(crate) fn new(params: SimParams) -> Self {
 
-        const DEFAULT_BOID_COUNT: usize = 32;
+        let boid_count: usize = params.num_boids;
 
-        let mut boids = Vec::with_capacity(DEFAULT_BOID_COUNT);
+        let mut boids = Vec::with_capacity(boid_count);
 
-        for _ in 0..DEFAULT_BOID_COUNT {
+        for _ in 0..boid_count {
             boids.push(Boid {
                 pos: random_cord(),
                 vel: Vec2::new(1.0, 0.0),
@@ -49,12 +50,11 @@ impl BoidSim {
             boid_radius: 10.0,
             boid_color: WHITE,
             background_color: BLACK,
-            params: SimParams { num_boids: DEFAULT_BOID_COUNT },
         }
 
     }
 }
-pub fn process_sim(sim: &mut BoidSim) {
+pub fn process_sim(sim: &mut BoidSim, params: SimParams) {
     let border: f32 = sim.boid_radius;
 
     for boid in &mut sim.boids {

@@ -1,12 +1,18 @@
 pub mod boids;
 pub mod boids_sim;
+pub mod separation;
+pub mod alignment;
+pub mod cohesion;
 
 use macroquad::prelude::*;
-use crate::boids_sim::{process_sim, BoidSim};
+use crate::boids_sim::{process_sim, BoidSim, SimParams};
 
 #[macroquad::main("Boids Simulation")]
 async fn main() {
-    let mut sim = BoidSim::new();
+
+    let params = SimParams { num_boids: 100 };
+
+    let mut sim = BoidSim::new(params);
     
     loop {
         clear_background(sim.background_color);
@@ -29,7 +35,7 @@ async fn main() {
             );
         }
         
-        process_sim(&mut sim);
+        process_sim(&mut sim, params);
         
         next_frame().await
     }
