@@ -31,6 +31,10 @@ pub fn process_sim(sim: &mut BoidSim, params: SimParams) {
         }
 
         let mut close = Vec2::default();
+        let mut visible_vel_sum = Vec2::default();
+        let mut visible_pos_sum = Vec2::default();
+        let mut visible_boid_count = 0;
+
 
         for (j, other) in boids_snapshot.iter().enumerate() {
             if i == j {
@@ -38,15 +42,25 @@ pub fn process_sim(sim: &mut BoidSim, params: SimParams) {
             }
 
             let d = (boid.pos - other.pos).length();
-            
             if d < params.protected_range {
                 close += other.pos;
             }
 
+            if d < params.visible_range {
+                visible_vel_sum += other.vel;
+                visible_pos_sum += other.pos;
+                visible_boid_count += 1;
+            }
         }
 
         boid.vel += close * params.avoid_factor;
 
+        if visible_boid_count > 0 {
+            let avg = visible_vel_sum / (visible_boid_count as f32);
+            boid.vel += (avg - boid.vel) * params.matching_factor;
+            
+
+        }
 
     }
 

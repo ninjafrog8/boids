@@ -11,7 +11,9 @@ use crate::boids::Boid;
 pub struct SimParams {
     pub(crate) num_boids: usize,
     pub protected_range: f32,
-    pub avoid_factor: f32
+    pub avoid_factor: f32,
+    pub visible_range: f32,
+    pub matching_factor: f32,
 }
 
 pub struct BoidSim {
