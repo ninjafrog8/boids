@@ -34,11 +34,25 @@ pub fn process_sim(sim: &mut BoidSim) {
 
     for boid in &mut sim.boids {
 
+        boid.dir = boid.dir.normalize();
+
         boid.pos.x += boid.dir.x * sim.boid_speed;
+        boid.pos.y += boid.dir.y * sim.boid_speed;
 
         if boid.pos.x > screen_width() {
             boid.pos.x = 0.0;
         }
+        if boid.pos.x < 0.0 {
+            boid.pos.x = screen_width();
+        }
+        if boid.pos.y > screen_height() {
+            boid.pos.y = 0.0;
+        }
+        if boid.pos.y < 0.0 {
+            boid.pos.y = screen_height();
+        }
+
+        boid.dir = boid.dir.rotate(Vec2::from_angle(2.0 * std::f32::consts::PI / 100.0))
 
     }
 
