@@ -14,14 +14,14 @@ async fn main() {
 
     let params = SimParams {
         num_boids: 700,
-        protected_range: 12.0,
-        avoid_factor: 0.1,
-        visible_range: 100.0,
+        protected_range: 8.0,
+        avoid_factor: 0.05,
+        visible_range: 40.0,
         matching_factor: 0.05,
-        centering_factor: 0.005,
+        centering_factor: 0.0005,
         min_speed: 3.0,
         max_speed: 6.0,
-        turning_factor: 0.8,
+        turning_factor: 0.2
     };
 
     let mut sim = BoidSim::new(params);

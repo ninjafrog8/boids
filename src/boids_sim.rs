@@ -1,5 +1,5 @@
 use crate::boids;
-use macroquad::color::{Color, BLACK, WHITE};
+use macroquad::color::{Color, BLACK, BLUE, WHITE};
 use macroquad::math::Vec2;
 use macroquad::rand;
 use macroquad::rand::rand;
@@ -55,8 +55,8 @@ impl BoidSim {
         BoidSim {
             boids,
 
-            boid_radius: 10.0,
-            boid_color: WHITE,
+            boid_radius: 5.0,
+            boid_color: BLUE,
             background_color: BLACK,
         }
 
