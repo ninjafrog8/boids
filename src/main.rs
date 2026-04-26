@@ -1,11 +1,13 @@
 pub mod boids;
 pub mod boids_sim;
-pub mod separation;
-pub mod alignment;
-pub mod cohesion;
+pub mod process;
+mod separation;
+mod alignment;
+mod cohesion;
 
 use macroquad::prelude::*;
-use crate::boids_sim::{process_sim, BoidSim, SimParams};
+use crate::boids_sim::{BoidSim, SimParams};
+use crate::process::process_sim;
 
 #[macroquad::main("Boids Simulation")]
 async fn main() {
