@@ -56,9 +56,11 @@ pub fn process_sim(sim: &mut BoidSim, params: SimParams) {
         boid.vel += close * params.avoid_factor;
 
         if visible_boid_count > 0 {
-            let avg = visible_vel_sum / (visible_boid_count as f32);
-            boid.vel += (avg - boid.vel) * params.matching_factor;
-            
+            let vel_avg = visible_vel_sum / (visible_boid_count as f32);
+            boid.vel += (vel_avg - boid.vel) * params.matching_factor;
+
+            let pos_avg = visible_pos_sum / visible_boid_count as f32;
+            boid.vel += (pos_avg - boid.pos) * params.centering_factor;
 
         }
 

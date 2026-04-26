@@ -18,6 +18,7 @@ async fn main() {
         avoid_factor: 0.03,
         visible_range: 100.0,
         matching_factor: 0.2,
+        centering_factor: 0.1,
     };
 
     let mut sim = BoidSim::new(params);
