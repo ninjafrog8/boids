@@ -12,7 +12,7 @@ use crate::process::process_sim;
 #[macroquad::main("Boids Simulation")]
 async fn main() {
 
-    let params = SimParams { num_boids: 100 };
+    let params = SimParams { num_boids: 100, protected_range: 10.0, avoid_factor: 0.003 };
 
     let mut sim = BoidSim::new(params);
     
