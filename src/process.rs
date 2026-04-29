@@ -1,9 +1,27 @@
-use crate::alignment::alignment;
-use crate::boids_sim::{BoidSim, SimParams};
+use crate::boids::Boid;
 use crate::cohesion::cohesion;
 use crate::separation::separation;
+use crate::{
+    alignment::alignment,
+    boids_sim::{BoidSim, SimParams},
+};
 use macroquad::math::Vec2;
 use macroquad::prelude::{screen_height, screen_width};
+
+fn constrain_boid_to_window(boid: &mut Boid) {
+    if boid.pos.x > screen_width() {
+        boid.pos.x = screen_width();
+    }
+    if boid.pos.x < 0.0 {
+        boid.pos.x = 0.0;
+    }
+    if boid.pos.y > screen_height() {
+        boid.pos.y = screen_height();
+    }
+    if boid.pos.y < 0.0 {
+        boid.pos.y = 0.0;
+    }
+}
 
 pub fn process_sim(sim: &mut BoidSim, params: SimParams) {
     let boids_snapshot = sim.boids.clone();
@@ -13,18 +31,7 @@ pub fn process_sim(sim: &mut BoidSim, params: SimParams) {
 
         boid.pos += boid.vel;
 
-        // if boid.pos.x > screen_width() + border {
-        //     boid.pos.x = -border;
-        // }
-        // if boid.pos.x + border < 0.0 {
-        //     boid.pos.x = screen_width() + border;
-        // }
-        // if boid.pos.y > screen_height() + border {
-        //     boid.pos.y = -border;
-        // }
-        // if boid.pos.y + border < 0.0 {
-        //     boid.pos.y = screen_height() + border;
-        // }
+        constrain_boid_to_window(boid);
 
         let mut close = Vec2::default();
         let mut visible_vel_sum = Vec2::default();
@@ -58,7 +65,7 @@ pub fn process_sim(sim: &mut BoidSim, params: SimParams) {
             boid.vel += (pos_avg - boid.pos) * params.centering_factor;
         }
 
-        let padding = 20.0;
+        let padding = params.padding;
 
         let left_margin = padding;
         let right_margin = screen_width() - padding;
@@ -89,4 +96,3 @@ pub fn process_sim(sim: &mut BoidSim, params: SimParams) {
     alignment(sim, params);
     cohesion(sim, params);
 }
-

@@ -24,6 +24,7 @@ async fn main() {
         min_speed: 3.0,
         max_speed: 6.0,
         turning_factor: 0.2,
+        padding: 150.0,
     };
 
     let mut sim = BoidSim::new(params);
@@ -33,7 +34,7 @@ async fn main() {
             break;
         }
 
-        draw_sim(&sim);
+        draw_sim(&sim, &params);
 
         process_sim(&mut sim, params);
 

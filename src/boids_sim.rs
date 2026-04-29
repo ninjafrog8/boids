@@ -15,6 +15,7 @@ pub struct SimParams {
     pub min_speed: f32,
     pub max_speed: f32,
     pub turning_factor: f32,
+    pub padding: f32,
 }
 
 pub struct BoidSim {
