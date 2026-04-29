@@ -1,18 +1,14 @@
-use macroquad::math::Vec2;
-use macroquad::prelude::{screen_height, screen_width};
 use crate::alignment::alignment;
 use crate::boids_sim::{BoidSim, SimParams};
 use crate::cohesion::cohesion;
 use crate::separation::separation;
+use macroquad::math::Vec2;
+use macroquad::prelude::{screen_height, screen_width};
 
 pub fn process_sim(sim: &mut BoidSim, params: SimParams) {
-    let border: f32 = sim.boid_radius;
-
     let boids_snapshot = sim.boids.clone();
 
-
     for (i, boid) in sim.boids.iter_mut().enumerate() {
-
         // boid.vel = boid.vel.normalize();
 
         boid.pos += boid.vel;
@@ -34,7 +30,6 @@ pub fn process_sim(sim: &mut BoidSim, params: SimParams) {
         let mut visible_vel_sum = Vec2::default();
         let mut visible_pos_sum = Vec2::default();
         let mut visible_boid_count = 0;
-
 
         for (j, other) in boids_snapshot.iter().enumerate() {
             if i == j {
@@ -61,7 +56,6 @@ pub fn process_sim(sim: &mut BoidSim, params: SimParams) {
 
             let pos_avg = visible_pos_sum / visible_boid_count as f32;
             boid.vel += (pos_avg - boid.pos) * params.centering_factor;
-
         }
 
         let padding = 20.0;
@@ -84,11 +78,9 @@ pub fn process_sim(sim: &mut BoidSim, params: SimParams) {
             boid.vel.y -= params.turning_factor;
         }
 
-
         if boid.vel.length() > params.max_speed {
             boid.vel = boid.vel.normalize() * params.max_speed;
-        }
-        else if boid.vel.length() < params.min_speed {
+        } else if boid.vel.length() < params.min_speed {
             boid.vel = boid.vel.normalize() * params.min_speed;
         }
     }
@@ -96,5 +88,5 @@ pub fn process_sim(sim: &mut BoidSim, params: SimParams) {
     separation(sim, params);
     alignment(sim, params);
     cohesion(sim, params);
-
 }
+

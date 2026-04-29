@@ -1,11 +1,8 @@
-use crate::boids;
-use macroquad::color::{Color, BLACK, BLUE, WHITE};
+use crate::boids::Boid;
+use macroquad::color::{BLACK, BLUE, Color, WHITE};
 use macroquad::math::Vec2;
 use macroquad::rand;
-use macroquad::rand::rand;
 use macroquad::window::{screen_height, screen_width};
-use crate::boids::Boid;
-
 
 #[derive(Debug, Copy, Clone)]
 pub struct SimParams {
@@ -25,22 +22,18 @@ pub struct BoidSim {
     pub boid_radius: f32,
     pub boid_color: Color,
     pub background_color: Color,
-
 }
 
 // random screen coordinate
 fn random_cord() -> Vec2 {
-
     Vec2::new(
         rand::gen_range(0.0, screen_width()),
         rand::gen_range(0.0, screen_height()),
     )
-
 }
 
 impl BoidSim {
     pub(crate) fn new(params: SimParams) -> Self {
-
         let boid_count: usize = params.num_boids;
 
         let mut boids = Vec::with_capacity(boid_count);
@@ -59,8 +52,5 @@ impl BoidSim {
             boid_color: BLUE,
             background_color: BLACK,
         }
-
     }
 }
-
-
