@@ -1,4 +1,4 @@
-use crate::boids::Boid;
+use crate::boids::{Boid, Group};
 use crate::cohesion::cohesion;
 use crate::separation::separation;
 use crate::{
@@ -53,6 +53,14 @@ pub fn process_sim(sim: &mut BoidSim, params: SimParams) {
                 visible_pos_sum += other.pos;
                 visible_boid_count += 1;
             }
+        }
+
+        if boid.group == Group::LEFT {
+            boid.vel.x = (1.0 - params.bias_val) * boid.vel.x + (params.bias_val)
+        }
+
+        if boid.group == Group::RIGHT {
+            boid.vel.x = (1.0 - params.bias_val) * boid.vel.x + (params.bias_val * -1.0)
         }
 
         boid.vel += close * params.avoid_factor;

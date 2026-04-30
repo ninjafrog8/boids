@@ -1,4 +1,4 @@
-use crate::boids::Boid;
+use crate::boids::{Boid, Group};
 use macroquad::color::{BLACK, BLUE, Color, WHITE};
 use macroquad::math::Vec2;
 use macroquad::rand;
@@ -16,6 +16,11 @@ pub struct SimParams {
     pub max_speed: f32,
     pub turning_factor: f32,
     pub padding: f32,
+    pub max_bias: f32,
+    pub bias_increment: f32,
+    pub bias_val: f32,
+    pub left_group_proportion: f32,
+    pub right_group_proportion: f32,
 }
 
 pub struct BoidSim {
@@ -39,10 +44,23 @@ impl BoidSim {
 
         let mut boids = Vec::with_capacity(boid_count);
 
+        let get_group = || {
+            let val = rand::gen_range(0.0, 100.0);
+
+            if val < params.left_group_proportion {
+                return Group::LEFT;
+            } else if val > 100.0 - params.right_group_proportion {
+                return Group::RIGHT;
+            } else {
+                return Group::NONE;
+            }
+        };
+
         for _ in 0..boid_count {
             boids.push(Boid {
                 pos: random_cord(),
                 vel: Vec2::new(rand::gen_range(-1.0, 1.0), rand::gen_range(-1.0, 1.0)),
+                group: get_group(),
             });
         }
 
